@@ -952,3 +952,64 @@ p {
   background: white;
   box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
 }
+
+/* ==========================================
+   FORMULAIRE D'AJOUT — VERSION COMPACTE
+   ========================================== */
+
+.app .task-form {
+  max-width: 850px;
+  margin: 0 auto 28px;
+  padding: 22px 26px;
+  gap: 14px;
+
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(30, 41, 59, 0.05);
+}
+
+.app .task-form-fields {
+  gap: 7px;
+}
+
+.app .task-form label {
+  margin-top: 5px;
+  font-size: 0.82rem;
+}
+
+.app .task-form input,
+.app .task-form textarea {
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 0.9rem;
+}
+
+.app .task-form textarea {
+  min-height: 65px;
+  height: 65px;
+}
+
+.app .task-form button[type="submit"] {
+  min-width: 0;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  border-radius: 9px;
+}
+
+/* Adaptation mobile */
+
+@media (max-width: 600px) {
+  .app .task-form {
+    width: 100%;
+    padding: 18px 15px;
+    gap: 12px;
+  }
+
+  .app .task-form input,
+  .app .task-form textarea {
+    font-size: 16px;
+  }
+
+  .app .task-form button[type="submit"] {
+    width: 100%;
+  }
+}

@@ -8,7 +8,7 @@ import TaskList from "./components/TaskList";
 
 import { getCurrentUser, logout } from "./services/authService";
 
-import type { Task } from "./types/Task";
+import type { Task, TaskUpdate } from "./types/Task";
 import type { User } from "./types/User";
 
 const API_URL = "http://localhost:3000/api/tasks";
@@ -217,8 +217,8 @@ function App() {
     }
   };
 
-  // Modifier le titre d'une tâche
-  const handleUpdateTask = async (id: string, title: string) => {
+  // Modifier le titre, la description et la date d'une tâche
+  const handleUpdateTask = async (id: string, updates: TaskUpdate) => {
     setError("");
 
     try {
@@ -228,7 +228,7 @@ function App() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ title }),
+        body: JSON.stringify(updates),
       });
 
       if (!response.ok) {
@@ -242,6 +242,7 @@ function App() {
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Une erreur est survenue");
+      throw err;
     }
   };
 

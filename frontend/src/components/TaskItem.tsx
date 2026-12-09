@@ -1,15 +1,18 @@
 import { useState } from "react";
-import type { Task } from "../types/Task";
+import type { Task, TaskUpdate } from "../types/Task";
 
 type Props = {
   task: Task;
   onDelete: (id: string) => void;
   onStatusChange: (id: string, status: Task["status"]) => void;
-  onUpdate: (id: string, title: string) => Promise<void>;
+  onUpdate: (id: string, updates: TaskUpdate) => Promise<void>;
 };
 
 function TaskItem({ task, onDelete, onStatusChange, onUpdate }: Props) {
   const [isEditing, setIsEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+
   const [title, setTitle] = useState(task.title);
 
   const [description, setDescription] = useState(task.description || "");
@@ -18,6 +21,7 @@ function TaskItem({ task, onDelete, onStatusChange, onUpdate }: Props) {
     task.dueDate ? task.dueDate.slice(0, 10) : "",
   );
 
+  // Afficher les dates au format français
   const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString("fr-FR", {
       day: "2-digit",
@@ -27,51 +31,92 @@ function TaskItem({ task, onDelete, onStatusChange, onUpdate }: Props) {
     });
   };
 
+  // Enregistrer les modifications
   const handleSave = async () => {
-    if (!title.trim()) return;
+    if (saving) return;
+    if (!title.trim()) {
+      setSaveError("Le titre est obligatoire");
+      return;
+    }
+
+    setSaving(true);
+    setSaveError("");
 
     try {
-      await onUpdate(task._id, title.trim());
+      await onUpdate(task._id, {
+        title: title.trim(),
+        description: description.trim(),
+        dueDate: dueDate || null,
+      });
       setIsEditing(false);
     } catch (error) {
-      console.error("Erreur modification :", error);
+      setSaveError(
+        error instanceof Error ? error.message : "Impossible de modifier la tâche",
+      );
+    } finally {
+      setSaving(false);
     }
   };
 
+  // Annuler les modifications
+  const handleCancel = () => {
+    setTitle(task.title);
+    setDescription(task.description || "");
+    setDueDate(task.dueDate ? task.dueDate.slice(0, 10) : "");
+    setSaveError("");
+    setIsEditing(false);
+  };
+
+  // Début du déplacement avec la souris
+  const handleDragStart = (event: React.DragEvent<HTMLLIElement>) => {
+    event.dataTransfer.setData("text/plain", task._id);
+    event.dataTransfer.effectAllowed = "move";
+  };
+
   return (
-    <li className={`task-${task.status}`}>
+    <li
+      className={`task-${task.status}`}
+      draggable={!isEditing}
+      onDragStart={handleDragStart}
+    >
       {isEditing ? (
         <>
+          {/* Modifier le titre */}
+          <input
+            type="text"
+            aria-label="Modifier le titre"
+            disabled={saving}
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            maxLength={120}
+          />
+
+          {/* Modifier la description */}
           <textarea
+            aria-label="Modifier la description"
+            disabled={saving}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             placeholder="Description de la tâche"
             rows={4}
           />
 
+          {/* Modifier la date limite */}
           <input
             type="date"
+            aria-label="Modifier la date limite"
+            disabled={saving}
             value={dueDate}
             onChange={(event) => setDueDate(event.target.value)}
           />
 
-          <input
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            maxLength={120}
-          />
+          {saveError && <p role="alert">{saveError}</p>}
 
-          <button type="button" onClick={handleSave}>
-            Enregistrer
+          <button type="button" onClick={handleSave} disabled={saving}>
+            {saving ? "Enregistrement..." : "Enregistrer"}
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setTitle(task.title);
-              setIsEditing(false);
-            }}
-          >
+          <button type="button" onClick={handleCancel} disabled={saving}>
             Annuler
           </button>
         </>
@@ -99,13 +144,21 @@ function TaskItem({ task, onDelete, onStatusChange, onUpdate }: Props) {
             </p>
           )}
 
-          <button type="button" onClick={() => setIsEditing(true)}>
+          <button type="button" onClick={() => {
+            setTitle(task.title);
+            setDescription(task.description || "");
+            setDueDate(task.dueDate ? task.dueDate.slice(0, 10) : "");
+            setSaveError("");
+            setIsEditing(true);
+          }}>
             Modifier
           </button>
         </>
       )}
 
+      {/* Statut de la tâche */}
       <select
+        disabled={saving}
         value={task.status}
         onChange={(event) =>
           onStatusChange(task._id, event.target.value as Task["status"])
@@ -116,7 +169,8 @@ function TaskItem({ task, onDelete, onStatusChange, onUpdate }: Props) {
         <option value="done">Terminée</option>
       </select>
 
-      <button type="button" onClick={() => onDelete(task._id)}>
+      {/* Supprimer la tâche */}
+      <button type="button" onClick={() => onDelete(task._id)} disabled={saving}>
         Supprimer
       </button>
     </li>

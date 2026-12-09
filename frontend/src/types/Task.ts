@@ -7,3 +7,5 @@ export type Task = {
   createdAt?: string;
   updatedAt?: string;
 };
+
+export type TaskUpdate = Pick<Task, "title" | "description" | "dueDate">;

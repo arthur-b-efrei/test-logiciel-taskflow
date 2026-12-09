@@ -21,8 +21,14 @@ afterEach(() => {
 function setup(t, cookies) {
   const req = { cookies };
   const res = {
-    status: t.mock.fn(function (code) { this.statusCode = code; return this; }),
-    json: t.mock.fn(function (body) { this.body = body; return this; }),
+    status: t.mock.fn(function (code) {
+      this.statusCode = code;
+      return this;
+    }),
+    json: t.mock.fn(function (body) {
+      this.body = body;
+      return this;
+    }),
   };
   const next = t.mock.fn();
   // Tous les accès utilisateur sont simulés, sans connexion à MongoDB.
@@ -59,7 +65,7 @@ for (const [label, createToken] of [
     assert.equal(context.findById.mock.callCount(), 0);
   });
 }
-
+// Préparer une fausse requête avec un token incomplet
 test("un token sans identifiant utilisateur est refusé", async (t) => {
   const context = setup(t, { taskflow_token: jwt.sign({}, secret) });
   await requireAuth(context.req, context.res, context.next);
@@ -78,10 +84,16 @@ test("une session valide transmet uniquement les informations publiques", async 
   const context = setup(t, { taskflow_token: jwt.sign({ userId }, secret) });
   context.findById.mock.mockImplementation(async () => ({
     _id: { toString: () => userId },
-    name: "Alice", email: "alice@example.com", password: "hash-confidentiel",
+    name: "Alice",
+    email: "alice@example.com",
+    password: "hash-confidentiel",
   }));
   await requireAuth(context.req, context.res, context.next);
-  assert.deepEqual(context.req.user, { id: userId, name: "Alice", email: "alice@example.com" });
+  assert.deepEqual(context.req.user, {
+    id: userId,
+    name: "Alice",
+    email: "alice@example.com",
+  });
   assert.equal(context.findById.mock.callCount(), 1);
   assert.deepEqual(context.findById.mock.calls[0].arguments, [userId]);
   assert.equal(context.next.mock.callCount(), 1);
