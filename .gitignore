@@ -2,6 +2,9 @@ node_modules/
 .env
 .env.*
 !.env.example
+!.env.test.example
+cookies.txt
+*.cookies
 dist/
 coverage/
 .DS_Store

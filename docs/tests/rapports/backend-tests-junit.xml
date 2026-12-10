@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="Intégration — Authentification (/api/auth)" time="4.790154" disabled="0" errors="0" tests="9" failures="0" skipped="0" timestamp="2026-12-10T14:42:07.242Z" hostname="Arthur_Portable">
+		<testcase name="TI-02 : POST /api/auth/register crée un compte, hache le mot de passe et pose le cookie HttpOnly" time="0.646432" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-03 : POST /api/auth/register normalise le nom et l'adresse email" time="0.314413" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-04 : POST /api/auth/register refuse un email déjà utilisé (409, insensible à la casse)" time="0.317031" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-05 : POST /api/auth/register valide les cas limites et rejette les données invalides (400)" time="0.594296" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-06 : POST /api/auth/login authentifie un utilisateur existant et renvoie un cookie valide" time="0.755586" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-07 : POST /api/auth/login renvoie 401 pour un mauvais mot de passe ou un email inconnu" time="0.641292" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-08 : POST /api/auth/login renvoie 400 si email ou mot de passe manquant ou non-chaîne" time="0.014201" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-09 : GET /api/auth/me renvoie l'utilisateur avec session valide et 401 sans session ou avec token invalide" time="0.319035" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+		<testcase name="TI-10 : POST /api/auth/logout efface le cookie et invalide l'accès ultérieur à /api/auth/me" time="0.350132" classname="Intégration — Authentification (/api/auth)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\auth.integration.test.js"/>
+	</testsuite>
+	<testsuite name="Intégration — Santé de l'API (/api/health)" time="0.027208" disabled="0" errors="0" tests="1" failures="0" skipped="0" timestamp="2026-12-10T14:42:12.850Z" hostname="Arthur_Portable">
+		<testcase name="TI-01 : GET /api/health retourne 200 et le statut ok" time="0.026131" classname="Intégration — Santé de l'API (/api/health)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\health.integration.test.js"/>
+	</testsuite>
+	<testsuite name="Intégration — Gestion des tâches (/api/tasks)" time="5.528993" disabled="0" errors="0" tests="12" failures="0" skipped="0" timestamp="2026-12-10T14:42:13.920Z" hostname="Arthur_Portable">
+		<testcase name="TI-11 : Les routes /api/tasks refusent toute requête non authentifiée (401)" time="0.047875" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-12 : POST /api/tasks crée une tâche complète, la persiste en base et la relie à l'utilisateur" time="0.322628" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-13 : POST /api/tasks applique les valeurs par défaut lorsqu'on ne fournit que le titre" time="0.302760" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-14 : POST /api/tasks rejette les données invalides (400)" time="0.326090" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-15 : GET /api/tasks retourne uniquement les tâches de l'utilisateur connecté triées par date décroissante" time="0.652734" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-16 : GET /api/tasks/:id retourne le détail d'une tâche appartenant à l'utilisateur" time="0.300361" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-17 : GET /api/tasks/:id renvoie 400 sur ID malformé et 404 sur tâche inexistante ou d'un autre utilisateur" time="0.611356" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-18 : PATCH /api/tasks/:id met à jour partiellement une tâche et actualise updatedAt" time="0.334688" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-19 : PATCH /api/tasks/:id rejette un ID invalide ou des modifications invalides (400)" time="0.318116" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-20 : PATCH /api/tasks/:id renvoie 404 et préserve les données si la tâche appartient à un autre utilisateur" time="0.597546" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-21 : DELETE /api/tasks/:id supprime une tâche appartenant à l'utilisateur" time="0.316279" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+		<testcase name="TI-22 : DELETE /api/tasks/:id renvoie 400 sur ID invalide et 404 sans supprimer la tâche d'un autre utilisateur" time="0.593463" classname="Intégration — Gestion des tâches (/api/tasks)" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\integration\tasks.integration.test.js"/>
+	</testsuite>
+	<testcase name="une nouvelle tâche reçoit les valeurs par défaut attendues" time="0.005310" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="les espaces autour du titre et de la description sont supprimés" time="0.000382" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="une tâche refuse un titre vide : undefined" time="0.001035" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="une tâche refuse un titre vide : &amp;quot;&amp;quot;" time="0.000698" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="une tâche refuse un titre vide : &amp;quot;   &amp;quot;" time="0.000356" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="une tâche exige un propriétaire" time="0.000462" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="le statut todo est accepté" time="0.000243" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="le statut doing est accepté" time="0.000300" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="le statut done est accepté" time="0.000274" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="une tâche refuse un statut inconnu" time="0.000457" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="une tâche accepte une date valide et refuse une date illisible" time="0.005005" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="le nom et l'adresse email sont normalisés" time="0.000787" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="un utilisateur exige le champ name" time="0.000751" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="un utilisateur exige le champ email" time="0.000318" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="un utilisateur exige le champ password" time="0.000373" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="un nom de 100 caractères est accepté, 101 est refusé" time="0.000499" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\models.test.js"/>
+	<testcase name="une requête sans token est refusée (undefined)" time="0.002986" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="une requête sans token est refusée ({})" time="0.000394" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="un token malformé est refusé avant toute recherche utilisateur" time="0.000982" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="un token signé avec un autre secret est refusé avant toute recherche utilisateur" time="0.002833" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="un token expiré est refusé avant toute recherche utilisateur" time="0.000661" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="un token sans identifiant utilisateur est refusé" time="0.000632" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="un utilisateur supprimé ne peut plus accéder à sa session" time="0.000597" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="une session valide transmet uniquement les informations publiques" time="0.001619" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<testcase name="une erreur de base renvoie 500 sans divulguer les détails" time="0.001356" classname="test" file="d:\M1\test-logiciel\test-logiciel-taskflow\backend\test\requireAuth.test.js"/>
+	<!-- tests 47 -->
+	<!-- suites 3 -->
+	<!-- pass 47 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 14642.0387 -->
+</testsuites>
