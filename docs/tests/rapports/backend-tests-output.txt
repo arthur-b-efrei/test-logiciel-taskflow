@@ -1,0 +1,85 @@
+
+> backend@1.0.0 test:coverage
+> node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-exclude="test/**" test/*.test.js test/integration/*.test.js
+
+▶ Intégration — Authentification (/api/auth)
+  ✔ TI-02 : POST /api/auth/register crée un compte, hache le mot de passe et pose le cookie HttpOnly (934.5558ms)
+  ✔ TI-03 : POST /api/auth/register normalise le nom et l'adresse email (429.2382ms)
+  ✔ TI-04 : POST /api/auth/register refuse un email déjà utilisé (409, insensible à la casse) (444.3054ms)
+  ✔ TI-05 : POST /api/auth/register valide les cas limites et rejette les données invalides (400) (868.4055ms)
+  ✔ TI-06 : POST /api/auth/login authentifie un utilisateur existant et renvoie un cookie valide (843.6516ms)
+  ✔ TI-07 : POST /api/auth/login renvoie 401 pour un mauvais mot de passe ou un email inconnu (841.4733ms)
+  ✔ TI-08 : POST /api/auth/login renvoie 400 si email ou mot de passe manquant ou non-chaîne (13.6691ms)
+  ✔ TI-09 : GET /api/auth/me renvoie l'utilisateur avec session valide et 401 sans session ou avec token invalide (438.8471ms)
+  ✔ TI-10 : POST /api/auth/logout efface le cookie et invalide l'accès ultérieur à /api/auth/me (430.8089ms)
+✔ Intégration — Authentification (/api/auth) (6211.2089ms)
+▶ Intégration — Santé de l'API (/api/health)
+  ✔ TI-01 : GET /api/health retourne 200 et le statut ok (39.3743ms)
+✔ Intégration — Santé de l'API (/api/health) (40.9193ms)
+▶ Intégration — Gestion des tâches (/api/tasks)
+  ✔ TI-11 : Les routes /api/tasks refusent toute requête non authentifiée (401) (53.8543ms)
+  ✔ TI-12 : POST /api/tasks crée une tâche complète, la persiste en base et la relie à l'utilisateur (505.8742ms)
+  ✔ TI-13 : POST /api/tasks applique les valeurs par défaut lorsqu'on ne fournit que le titre (440.3029ms)
+  ✔ TI-14 : POST /api/tasks rejette les données invalides (400) (506.1775ms)
+  ✔ TI-15 : GET /api/tasks retourne uniquement les tâches de l'utilisateur connecté triées par date décroissante (985.1683ms)
+  ✔ TI-16 : GET /api/tasks/:id retourne le détail d'une tâche appartenant à l'utilisateur (440.4368ms)
+  ✔ TI-17 : GET /api/tasks/:id renvoie 400 sur ID malformé et 404 sur tâche inexistante ou d'un autre utilisateur (935.3155ms)
+(node:20444) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✔ TI-18 : PATCH /api/tasks/:id met à jour partiellement une tâche et actualise updatedAt (478.5142ms)
+  ✔ TI-19 : PATCH /api/tasks/:id rejette un ID invalide ou des modifications invalides (400) (457.4596ms)
+(node:20444) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+  ✔ TI-20 : PATCH /api/tasks/:id renvoie 404 et préserve les données si la tâche appartient à un autre utilisateur (855.4401ms)
+  ✔ TI-21 : DELETE /api/tasks/:id supprime une tâche appartenant à l'utilisateur (428.3217ms)
+  ✔ TI-22 : DELETE /api/tasks/:id renvoie 400 sur ID invalide et 404 sans supprimer la tâche d'un autre utilisateur (852.3185ms)
+✔ Intégration — Gestion des tâches (/api/tasks) (7779.6282ms)
+✔ une nouvelle tâche reçoit les valeurs par défaut attendues (6.2232ms)
+✔ les espaces autour du titre et de la description sont supprimés (0.457ms)
+✔ une tâche refuse un titre vide : undefined (1.1223ms)
+✔ une tâche refuse un titre vide : "" (0.3332ms)
+✔ une tâche refuse un titre vide : "   " (0.2948ms)
+✔ une tâche exige un propriétaire (0.487ms)
+✔ le statut todo est accepté (0.2541ms)
+✔ le statut doing est accepté (0.3306ms)
+✔ le statut done est accepté (0.3742ms)
+✔ une tâche refuse un statut inconnu (0.4064ms)
+✔ une tâche accepte une date valide et refuse une date illisible (8.7247ms)
+✔ le nom et l'adresse email sont normalisés (0.5562ms)
+✔ un utilisateur exige le champ name (0.3409ms)
+✔ un utilisateur exige le champ email (0.2241ms)
+✔ un utilisateur exige le champ password (0.224ms)
+✔ un nom de 100 caractères est accepté, 101 est refusé (0.4157ms)
+✔ une requête sans token est refusée (undefined) (2.7828ms)
+✔ une requête sans token est refusée ({}) (0.3717ms)
+✔ un token malformé est refusé avant toute recherche utilisateur (0.5819ms)
+✔ un token signé avec un autre secret est refusé avant toute recherche utilisateur (3.0399ms)
+✔ un token expiré est refusé avant toute recherche utilisateur (0.7843ms)
+✔ un token sans identifiant utilisateur est refusé (0.9977ms)
+✔ un utilisateur supprimé ne peut plus accéder à sa session (0.9496ms)
+✔ une session valide transmet uniquement les informations publiques (1.9185ms)
+✔ une erreur de base renvoie 500 sans divulguer les détails (0.8482ms)
+ℹ tests 47
+ℹ suites 3
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19007.1879
+ℹ start of coverage report
+ℹ --------------------------------------------------------------------------------------------
+ℹ file            | line % | branch % | funcs % | uncovered lines
+ℹ --------------------------------------------------------------------------------------------
+ℹ app.js          | 100.00 |   100.00 |  100.00 | 
+ℹ middleware      |        |          |         | 
+ℹ  requireAuth.js | 100.00 |   100.00 |  100.00 | 
+ℹ models          |        |          |         | 
+ℹ  Task.js        | 100.00 |   100.00 |  100.00 | 
+ℹ  User.js        | 100.00 |   100.00 |  100.00 | 
+ℹ routes          |        |          |         | 
+ℹ  authRoutes.js  |  87.98 |    89.66 |  100.00 | 80-91 135-140 159-162
+ℹ  taskRoutes.js  |  86.53 |    89.29 |  100.00 | 27-32 58-63 112-117 149-151 204-209 237-242
+ℹ --------------------------------------------------------------------------------------------
+ℹ all files       |  90.76 |    91.35 |  100.00 | 
+ℹ --------------------------------------------------------------------------------------------
+ℹ end of coverage report
